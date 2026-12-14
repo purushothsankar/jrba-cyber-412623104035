@@ -1,0 +1,20 @@
+title: SSH brute force from one IP
+id: 7f3a9d0001-6c21-4f80-a1b2-9d3e4f5a6b01
+status: experimental
+description: Many failed SSH passwords from one IP in a five-minute window
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event: failed
+    timeframe: 5m
+    condition: selection | count() by source_ip >= 10
+falsepositives:
+    - Staff who forget a new password; exclude approved office hosts.
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110.001

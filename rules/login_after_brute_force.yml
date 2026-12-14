@@ -1,0 +1,20 @@
+title: Successful login after brute force
+id: 7f3a9d0003-6c21-4f80-a1b2-9d3e4f5a6b03
+status: experimental
+description: An external password login succeeds after repeated failures from the same IP
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+    product: linux
+    service: sshd
+detection:
+    selection:
+        event: accepted
+    timeframe:  
+    condition: selection
+falsepositives:
+    - Authorised recovery after a user lockout; verify with the user.
+level: critical
+tags:
+    - attack.privilege_escalation
+    - attack.t1078

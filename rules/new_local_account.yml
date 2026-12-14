@@ -1,0 +1,20 @@
+title: Unexpected local account creation
+id: 7f3a9d0004-6c21-4f80-a1b2-9d3e4f5a6b04
+status: experimental
+description: A new local user account is created on the server
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        event: new_user
+    timeframe:  
+    condition: selection
+falsepositives:
+    - Approved account provisioning.
+level: high
+tags:
+    - attack.persistence
+    - attack.t1136.001
