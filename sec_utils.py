@@ -42,14 +42,22 @@ def url_domain(url):
     return (urlsplit(url).hostname or "").lower()
 
 
+
 def shannon_entropy(s):
-    """Shannon entropy of the characters of s in bits per character, rounded to 2 decimals.
-    'aaaa' -> 0.0, 'ab' -> 1.0, 'abcd' -> 2.0. An empty string gives 0.0."""
+    """Calculate Shannon entropy in bits per character, rounded to 2 decimals."""
     if not s:
         return 0.0
+
     n = len(s)
     counts = {ch: s.count(ch) for ch in set(s)}
-    return round(-sum(c / n * math.log2(c / n) for c in counts.values()), 2) + 0.0
+
+    entropy = -sum(
+        (count / n) * math.log2(count / n)
+        for count in counts.values()
+    )
+
+    return round(entropy, 2)
+
 
 
 def levenshtein(a, b):
